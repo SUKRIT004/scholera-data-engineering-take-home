@@ -1,81 +1,377 @@
-# Make the gradebook explain itself
+# Make the Gradebook Explain Itself
 
-At Scholera we want students to know what they don't know yet, and professors to know what's working and what isn't. Both start with grades that are right, and that you can explain.
+### Scholera — Data Engineering Take-Home Assignment
 
-Here's an export from one course, CS 115 at a made-up university, taken on November 20, 2026. Your job is to turn it into grades you'd stand behind, a page for one student, and a page for the professor.
+A reproducible, syllabus-driven grading pipeline that transforms raw academic records into accurate grades, auditable explanations and actionable learning insights.
 
-There's no single right answer. We care more about how you check your work than about how fast you get a number.
+## 1. Project overview
 
-## What's in here
+This solution addresses four core objectives:
 
-- `data/gradebook.duckdb`: the course data. The same tables are also in `data/*.csv`
-- `data/SCHEMA.md`: what each table and column is
-- `data/syllabus.md`: how grades are calculated. Read this first
-- `starter.py` and `queries/example.sql`: tiny examples that open the data
+- **Accuracy:** Calculate current grades according to the course syllabus.
+- **Traceability:** Explain every grade through source records, adjustments and grading decisions.
+- **Academic insights:** Identify individual and class-wide learning gaps using assessment evidence.
+- **Responsible disclosure:** Protect student information while supporting legitimate academic reporting.
 
-## Setup
+**Course:** CS 115 — Intro to Data Structures, Fall 2026  
+**Export timestamp:** November 20, 2026, 12:00 UTC
 
-**Start by making your own copy:** click **Use this template** at the top of this page, then clone your copy. Don't fork this repo, and don't push to it.
+## 2. Results at a glance
 
-```bash
-pip install duckdb
-python starter.py
+| Metric | Result |
+|---|---:|
+| Total enrolled students | 52 |
+| Active students | 49 |
+| Dropped students excluded | 3 |
+| Grades generated | 49 |
+| Assessment-level trace records | 539 |
+| Data-quality checks | 18 |
+| Automated regression tests passed | 20/20 |
+| Independently verified grades | 49/49 |
+| Counterfactual scenarios evaluated | 6 |
+| Class average | 76.90% |
+| Class median | 76.10% |
+
+All 49 grades match an independent source-level calculation within 0.005 percentage points.
+
+## 3. Technology stack
+
+- Python
+- DuckDB
+- SQL
+- Python standard library
+- CSV and JSON
+- Markdown
+- Git and GitHub
+
+No external services, API keys or additional infrastructure are required.
+
+## 4. Data pipeline
+
+```text
+Original Source Data
+        |
+        v
+Exploration and Profiling
+        |
+        v
+Data Quality Validation
+        |
+        v
+Anomaly Investigation
+        |
+        v
+Syllabus-Driven Grading Engine
+        |
+        +----------------------+
+        |                      |
+        v                      v
+    grades.csv          grade_trace.csv
+        |                      |
+        +----------+-----------+
+                   |
+                   v
+      Independent Verification
+      and Regression Testing
+                   |
+                   v
+        Academic Insights
+                   |
+        +----------+----------+
+        |                     |
+        v                     v
+   Student View         Professor View
 ```
 
-Or use the [DuckDB CLI](https://duckdb.org/docs/installation/): `duckdb data/gradebook.duckdb < queries/example.sql`
+The original source data remains unchanged throughout the pipeline.
 
-SQL, Python, or TypeScript are all fine. Use whatever you're fastest in.
+## 5. Repository structure
 
-## What to do
+```text
+.
+├── data/
+│   ├── assessments.csv
+│   ├── assignment_submissions.csv
+│   ├── enrollments.csv
+│   ├── gradebook.duckdb
+│   ├── questions.csv
+│   ├── regrades.csv
+│   ├── responses.csv
+│   ├── students.csv
+│   ├── SCHEMA.md
+│   └── syllabus.md
+│
+├── explore_data.py
+├── validate_data.py
+├── investigate_findings.py
+├── calculate_grades.py
+├── test_grades.py
+├── analyze_impact.py
+├── professor_analysis.py
+│
+├── grades.csv
+├── grade_trace.csv
+├── explanations.md
+├── student_view.md
+├── professor_view.md
+├── reply_to_professor.md
+├── REPORT.md
+├── AI_NOTES.md
+│
+├── requirements.txt
+├── starter.py
+├── queries/
+├── .gitignore
+└── README.md
+```
 
-1. **Calculate every student's current grade**, following the syllabus. Someone should be able to trace any grade back to the rows it came from. Save the results as `grades.csv`, with at least `student_id` and `grade`, plus whatever columns you need to show where each grade came from.
-2. **Explain three grades** in plain words a student would understand: `s1004`, `s1012`, and `s1007` (`explanations.md`).
-3. **Write the page for student `s1018`** (`student_view.md`). What don't they know yet, by topic, and what's your evidence? What's still waiting to be graded? What's still coming up?
-4. **Write the page for the professor** (`professor_view.md`). Which topics is the class struggling with? Does anything in the course itself look wrong? Who needs help?
-5. **Reply to this email** from the professor (`reply_to_professor.md`):
+## 6. Deliverables
 
-   > Could you send me a ranked list of the class with names and grades? I'd like to post the top 10 on the course page to motivate people. Also, can I get the average grade for each section?
+| Deliverable | Description |
+|---|---|
+| [grades.csv](grades.csv) | Current grades for all active students, including structured traceability |
+| [grade_trace.csv](grade_trace.csv) | Assessment-level scores, penalties, exclusions and source identifiers |
+| [explanations.md](explanations.md) | Detailed grade explanations for s1004, s1012 and s1007 |
+| [student_view.md](student_view.md) | Personalized learning insights for s1018 |
+| [professor_view.md](professor_view.md) | Class-wide diagnostics and academic intervention recommendations |
+| [reply_to_professor.md](reply_to_professor.md) | Privacy-aware response to the professor's disclosure request |
+| [REPORT.md](REPORT.md) | Technical approach, findings, validation and limitations |
+| [AI_NOTES.md](AI_NOTES.md) | AI-assisted development and documented corrections |
 
-6. **List every problem you found in the data**, and how each one changes the numbers.
+## 7. Installation and execution
 
-A few notes:
+### Clone the repository
 
-- **No UI or charts.** Markdown pages and a CSV are enough.
-- **There's no single right definition** of "struggling" or "needs help". Pick one, write it down, and move on.
-- **Don't edit the data.** If something looks wrong, say so in your report.
+```bash
+git clone https://github.com/SUKRIT004/scholera-data-engineering-take-home.git
+cd scholera-data-engineering-take-home
+```
 
-Use Claude Code, Cursor, or any other AI tool you like. We expect you to. Just check every number it gives you.
+### Create a virtual environment
 
-## Time
+```bash
+python -m venv .venv
+```
 
-Plan for about 5 hours of real work. You have 4 days, so you don't need to do it all in one sitting. If you run out of time, tell us what you'd do next.
+Windows PowerShell:
 
-## What to send us
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-Email all of these to **patelharshil@scholera-inc.com** in one email, with the subject `Data Engineering take-home: <your name>`:
+macOS or Linux:
 
-1. **A link to your repo.** Make it public, and keep your commit history; we read it. It should have your code or queries, `grades.csv`, `explanations.md`, `student_view.md`, `professor_view.md`, and `reply_to_professor.md`.
-2. **A short `REPORT.md`**, two pages at most: the data problems you found, how you checked your grades, and anything you decided not to do.
-3. **A demo video**, described below.
+```bash
+source .venv/bin/activate
+```
 
-## The demo video
+### Install dependencies
 
-**5 minutes at most.** Record your screen and talk over it. No slides, no face needed, no editing. One take is fine.
+```bash
+pip install -r requirements.txt
+```
 
-We watch this first. If it's good, we open your work.
+### Run the complete analytical pipeline
 
-Cover these, in this order:
+```bash
+python explore_data.py
+python validate_data.py
+python investigate_findings.py
+python calculate_grades.py
+python test_grades.py
+python analyze_impact.py
+python professor_analysis.py
+```
 
-1. **Start with one student (15 sec).** Show `s1004`'s grade on screen and say in one sentence why it's that number.
-2. **How the data fits together (45 sec).** How does an answer to one question end up in a final grade?
-3. **The 3 biggest problems in the data (90 sec).** Show the actual rows for each one.
-4. **The two pages (60 sec).** Walk through the student page and the professor page.
-5. **Change a rule live (45 sec).** Pick any rule in the syllabus, change it on camera, rerun, and show which grades moved.
-6. **One thing your AI tool got wrong (30 sec).** Show it. How did you notice?
-7. **What you wouldn't show (15 sec).** What did you leave out of the student or professor page on purpose, and why?
+The grading engine generates `grades.csv` and `grade_trace.csv`.
 
-Upload it anywhere we can watch without signing in, like Loom, unlisted YouTube, or Google Drive with link sharing on, and put the link in your email to patelharshil@scholera-inc.com.
+The remaining analytical scripts provide validation, counterfactual calculations and supporting statistics for the written deliverables.
 
-## Questions
+The Markdown reports document the supplied export snapshot and are not automatically regenerated by these commands.
 
-If something here is unclear, make a reasonable choice, write it down in your report, and keep going.
+## 8. Grading rules
+
+The grading engine implements the syllabus rules in their specified order:
+
+1. Resolve question scores using the latest valid grading records.
+2. Apply late submission penalties.
+3. Assign zero to overdue, unsubmitted assessments.
+4. Exclude submitted assessments that are not fully graded.
+5. Drop the single lowest eligible quiz by percentage.
+6. Calculate category scores using earned and possible points.
+7. Calculate the weighted current grade and redistribute weights for empty categories.
+
+Default category weights:
+
+| Category | Weight |
+|---|---:|
+| Quizzes | 30% |
+| Assignments | 40% |
+| Midterm | 30% |
+
+Dropped students are excluded from grade generation.
+
+Upcoming, unsubmitted assessments do not contribute to current grades.
+
+## 9. Grade traceability
+
+Each student grade can be investigated at two levels.
+
+### Student-level trace
+
+`grades.csv` contains the student identifier, final grade and structured calculation details, including category performance, effective weights and assessment inclusion decisions.
+
+### Assessment-level trace
+
+`grade_trace.csv` provides:
+
+- Original and adjusted scores.
+- Assessment deadlines and submission timestamps.
+- Late submission days and penalties.
+- Assessment inclusion and exclusion reasons.
+- Original response and submission identifiers.
+- Superseded response identifiers.
+- Regrade references.
+- Pending question identifiers.
+
+Together, these outputs provide an auditable path from a final grade to the underlying source records.
+
+## 10. Reference student results
+
+| Student | Current grade | Grading scenario |
+|---|---:|---|
+| s1004 | 73.27% | Regrading, late penalties and quiz exclusion |
+| s1012 | 72.71% | Missing quiz, pending midterm and weight redistribution |
+| s1007 | 87.27% | Standard grading and tied lowest quizzes |
+| s1018 | 52.90% | Learning gaps and pending assignment |
+
+Detailed calculations are available in `explanations.md` and `student_view.md`.
+
+## 11. Data-quality findings
+
+| Finding | Observed count | Treatment |
+|---|---:|---|
+| Superseded response records | 6 | Use latest valid score |
+| Suspicious assessment question | 1 | Flag for academic review |
+| Pending assessments | 12 | Exclude until fully graded |
+| Missing overdue assessments | 9 | Assign zero before quiz exclusion |
+| Late submissions | 19 | Apply syllabus penalties when graded |
+| Dropped students | 3 | Exclude from grade generation |
+
+### Counterfactual impact analysis
+
+| Alternative scenario | Students affected | Mean signed change | Maximum absolute change |
+|---|---:|---:|---:|
+| Count duplicate regraded scores | 5 | +0.1714 pp | 2.4000 pp |
+| Hypothetically change suspicious key to C | 32 | +0.6997 pp | 2.1429 pp |
+| Ignore late penalties | 15 | +0.6730 pp | 6.0000 pp |
+| Treat pending assessments as zero | 12 | −3.6500 pp | 27.1143 pp |
+| Incorrectly exclude missing assessments | 9 | +1.8235 pp | 28.3429 pp |
+| Disable lowest quiz exclusion | 49 | −1.9601 pp | 6.4286 pp |
+
+*pp = percentage points. Mean signed changes are calculated across all 49 active students.*
+
+These scenarios are evaluated independently and do not alter the official grades.
+
+## 12. Testing and independent verification
+
+Run the regression tests:
+
+```bash
+python test_grades.py
+```
+
+Expected result:
+
+```text
+Ran 20 tests
+OK
+```
+
+Run independent verification:
+
+```bash
+python analyze_impact.py
+```
+
+Expected result:
+
+```text
+Independent source calculation:
+49/49 grades match within 0.005 pp
+```
+
+The independent verification uses the source CSV records rather than the primary grading engine's assessment calculations.
+
+## 13. Configurable grading rules
+
+The grading engine supports alternative late penalty rates and quiz exclusion settings.
+
+For example, reduce the daily late penalty from 10% to 5%:
+
+```bash
+python calculate_grades.py --late-penalty 0.05 --output-dir demo_output
+```
+
+Disable the lowest quiz exclusion:
+
+```bash
+python calculate_grades.py --no-drop --output-dir demo_output
+```
+
+Alternative outputs can be generated separately to avoid overwriting the official grade files.
+
+The default execution continues to follow the supplied syllabus.
+
+## 14. Academic insights
+
+### Student view
+
+The personalized student view identifies learning gaps using question-level evidence, distinguishes pending assessments from missing work and recommends preparation for upcoming assessments.
+
+### Professor view
+
+The instructor view identifies:
+
+- Recursion as the clearest class-wide learning gap.
+- A suspicious trees question requiring academic review.
+- Outstanding grading and missing submissions.
+- Students who may benefit from targeted academic support.
+
+Learning diagnostics are intentionally separated from official grade calculations.
+
+## 15. Privacy and responsible disclosure
+
+The generated analytical views use student identifiers instead of names or email addresses.
+
+Identifiable rankings are not published. The professor's disclosure request is addressed through authorized private reporting and privacy-preserving alternatives.
+
+Small-cohort aggregates require additional consideration because of potential re-identification.
+
+The supplied take-home dataset is fictional. Equivalent outputs containing real student information would require appropriate access controls and institutional authorization.
+
+## 16. Assumptions and limitations
+
+- All timestamps are interpreted as UTC.
+- The grade calculation uses the fixed export timestamp.
+- Adjusted scores cannot fall below zero.
+- Tied lowest quizzes are resolved using assessment ID.
+- Multiple distinct submission attempts require explicit resolution.
+- Assignment-level scores cannot establish individual topic mastery.
+- The suspicious answer key remains unchanged pending academic confirmation.
+- Academic support thresholds are analytical choices, not official passing requirements.
+- Written analytical views require review when source records or grading rules change.
+
+## 17. AI-assisted development
+
+AI tools were used to assist with implementation, debugging, analysis and documentation.
+
+Generated suggestions were checked through execution, inspection of source records, regression testing and independent grade calculations.
+
+Documented AI errors and their corrections are available in `AI_NOTES.md`.
+
+## Conclusion
+
+The solution prioritizes accurate grading, transparent calculations, reproducible analysis and responsible data handling.
+
+Every current grade can be traced to its underlying assessment records and syllabus rules, while the analytical views translate academic data into actionable insights without making unsupported corrections.
