@@ -13,3 +13,5 @@ __pycache__/
 exploration_output.txt
 validation_output.txt
 investigation_output.txt
+professor_analysis_output.txt
+demo_output/
